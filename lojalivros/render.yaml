@@ -14,15 +14,23 @@ services:
     autoDeploy: false
     healthCheckPath: /actuator/health
     envVars:
-      - key: SPRING_DATASOURCE_URL
+      - key: DB_HOST
         fromDatabase:
           name: lojalivros-db
-          property: connectionString
-      - key: SPRING_DATASOURCE_USERNAME
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: lojalivros-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: lojalivros-db
+          property: database
+      - key: DB_USER
         fromDatabase:
           name: lojalivros-db
           property: user
-      - key: SPRING_DATASOURCE_PASSWORD
+      - key: DB_PASSWORD
         fromDatabase:
           name: lojalivros-db
           property: password
