@@ -1,7 +1,12 @@
 .git
 .gitignore
-Dockerfile
-docker-compose.yml
+.idea
+.vscode
+target
+**/target
+*.iml
+.env
+.env.*
+!.env.example
 README.md
 *.md
-.idea

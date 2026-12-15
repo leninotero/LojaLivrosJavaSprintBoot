@@ -19,17 +19,17 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Autowired
     private UserRepository userRepository;
 
-     // This method is called by Spring Security to load user details by username.
-     // It can be used to retrieve user information from the database or any other source.
-     @Override
-     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-         // Logic to retrieve user details from the database
+    // This method is called by Spring Security to load user details by username.
+    // It can be used to retrieve user information from the database or any other source.
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        // Logic to retrieve user details from the database
         UserModel userModel =this.userRepository.findByEmail(username).orElseThrow(
-                                                () -> new UsernameNotFoundException("User not found: " + username));
+                () -> new UsernameNotFoundException("User not found: " + username));
         return new User(
                 userModel.getEmail(),
                 userModel.getPassword(),
                 new ArrayList<>()
         );
-     }
+    }
 }

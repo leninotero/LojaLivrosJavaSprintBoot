@@ -31,14 +31,16 @@ public class SecurityFilterService extends OncePerRequestFilter {
         // Recover the token from the request header
         // If the token is not present, try to recover it from the Authorization header
         var token = this.recoverToken(request);
-        var login = tokenService.validateToken(token);
 
         // If the token is valid, set the authentication in the security context
-        if (login != null) {
-            UserModel userModel = userRepository.findByEmail(login).orElseThrow(() -> new RuntimeException("User not found: " + login));
-            var authorities = Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"));   // Define the authorities for the user, you can customize this based on your application's requirements
-            var authentication = new UsernamePasswordAuthenticationToken(userModel, null, authorities); // Create an authentication token with the user details and authorities
-            SecurityContextHolder.getContext().setAuthentication(authentication);   // Set the authentication in the security context
+        if (token != null) {
+            var login = tokenService.validateToken(token);
+            if (login != null) {
+                UserModel userModel = userRepository.findByEmail(login).orElseThrow(() -> new RuntimeException("User not found: " + login));
+                var authorities = Collections.singletonList(new SimpleGrantedAuthority("ROLE_USER"));   // Define the authorities for the user, you can customize this based on your application's requirements
+                var authentication = new UsernamePasswordAuthenticationToken(userModel, null, authorities); // Create an authentication token with the user details and authorities
+                SecurityContextHolder.getContext().setAuthentication(authentication);   // Set the authentication in the security context
+            }
         }
         // Continue the filter chain
         filterChain.doFilter(request, response);

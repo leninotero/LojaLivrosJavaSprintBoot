@@ -1,0 +1,36 @@
+databases:
+  - name: lojalivros-db
+    databaseName: bookstore
+    user: bookstore_user
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: lojalivros-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: lojalivros-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: lojalivros-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: lojalivros-db
+          property: password
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: update
+      - key: SPRING_JPA_SHOW_SQL
+        value: "false"
+      - key: JWT_TOKEN_SECRET
+        sync: false
+      - key: JWT_TOKEN_EXPIRATION_MINUTES
+        value: "60"

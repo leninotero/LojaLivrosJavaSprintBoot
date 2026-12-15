@@ -11,11 +11,15 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
 
 @Service
 public class TokenService {
-    @Value("${jwt.tocken.secret}")
+    @Value("${jwt.token.secret}")
     private String secretKey;
+
+    @Value("${jwt.token.expiration-minutes:60}")
+    private long expirationMinutes;
 
     public String generateToken(UserModel userModel) {
 
@@ -50,6 +54,6 @@ public class TokenService {
 
     public Instant generateExpirationTime() {
         // Assuming the token expires in 1 hour, you can adjust this as needed
-        return LocalDateTime.now().plusMinutes(300000).toInstant(ZoneOffset.of("-03:00"));
+        return Instant.now().plus(expirationMinutes, ChronoUnit.MINUTES);
     }
 }
