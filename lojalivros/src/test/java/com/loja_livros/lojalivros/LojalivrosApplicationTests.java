@@ -42,4 +42,17 @@ class LojalivrosApplicationTests {
 		org.junit.jupiter.api.Assertions.assertTrue(response.body().contains("\"paths\""));
 	}
 
+	@Test
+	void actuatorHealthIsAvailableWithoutAuthentication() throws Exception {
+		HttpRequest request = HttpRequest.newBuilder()
+				.uri(URI.create("http://localhost:" + port + "/actuator/health"))
+				.GET()
+				.build();
+		HttpResponse<String> response = HttpClient.newHttpClient()
+				.send(request, HttpResponse.BodyHandlers.ofString());
+
+		org.junit.jupiter.api.Assertions.assertEquals(200, response.statusCode());
+		org.junit.jupiter.api.Assertions.assertTrue(response.body().contains("\"status\":\"UP\""));
+	}
+
 }
