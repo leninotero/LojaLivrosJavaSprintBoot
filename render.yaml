@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: lojalivros-api
+    runtime: docker
+    rootDir: lojalivros
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        value: "jdbc:postgresql://ep-solitary-star-bevvs2gm-pooler.c-9.us-east-2.aws.neon.tech:5432/neondb?sslmode=require"
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: SPRING_JPA_HIBERNATE_DDL_AUTO
+        value: update
+      - key: SPRING_JPA_SHOW_SQL
+        value: "false"
+      - key: JWT_TOKEN_SECRET
+        sync: false
+      - key: JWT_TOKEN_EXPIRATION_MINUTES
+        value: "60"
